@@ -1,0 +1,17 @@
+.trip-image {
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-header {
+    font-size: 1.2rem;
+}
+
+.card-footer {
+    background-color: white;
+}
+
+:host {
+    display: block;
+    height: 100%;
+}

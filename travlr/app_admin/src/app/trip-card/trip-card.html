@@ -1,0 +1,53 @@
+<div class="card h-100 shadow-sm">
+
+    <div class="card-header fw-bold">
+        {{ trip.name }}
+    </div>
+
+    <img
+        [src]="'http://localhost:3000/images/' + trip.image"
+        [alt]="trip.name"
+        class="card-img-top trip-image">
+
+    <div class="card-body">
+
+        <h5 class="card-title">
+            {{ trip.resort }}
+        </h5>
+
+        <p class="text-muted">
+            {{ trip.length }} | {{ trip.perPerson }} per person
+        </p>
+
+        <p>
+            <strong>Trip Code:</strong> {{ trip.code }}
+        </p>
+
+        <p>
+            <strong>Departure:</strong>
+            {{ trip.start | date:'mediumDate':'UTC' }}
+        </p>
+
+        <p class="card-text">
+            {{ trip.description }}
+        </p>
+
+    </div>
+
+    <div class="card-footer d-flex gap-2">
+
+        <button
+            class="btn btn-primary"
+            [routerLink]="['/edit-trip', trip.code]">
+            Edit Trip
+        </button>
+
+        <button
+            class="btn btn-danger"
+            (click)="deleteTrip()">
+            Delete Trip
+        </button>
+
+    </div>
+
+</div>
