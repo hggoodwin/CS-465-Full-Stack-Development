@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Trip } from '../models/trip';
 import { TripData } from '../services/trip-data';
+import { AuthenticationService } from '../services/authentication';
 
 @Component({
     selector: 'app-trip-listing',
@@ -15,8 +16,14 @@ export class TripListing implements OnInit {
 
     constructor(
         private tripData: TripData,
-        private cdr: ChangeDetectorRef
+        private cdr: ChangeDetectorRef,
+        private authenticationService: AuthenticationService
     ) {}
+
+    public isLoggedIn()
+    {
+        return this.authenticationService.isLoggedIn();
+    }
 
     ngOnInit(): void {
         this.getTrips();

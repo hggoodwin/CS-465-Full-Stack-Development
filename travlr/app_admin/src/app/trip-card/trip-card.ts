@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 
 import { Trip } from '../models/trip';
+import { AuthenticationService } from '../services/authentication';
 
 @Component({
     selector: 'app-trip-card',
@@ -19,6 +20,15 @@ export class TripCard {
 
     @Output() deleteRequested = new EventEmitter<string>();
 
+    constructor(
+        private authenticationService: AuthenticationService
+    ) {}
+
+    public isLoggedIn()
+    {
+        return this.authenticationService.isLoggedIn();
+    }
+    
     deleteTrip(): void {
         this.deleteRequested.emit(this.trip.code);
     }

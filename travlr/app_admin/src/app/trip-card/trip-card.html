@@ -37,12 +37,14 @@
     <div class="card-footer d-flex gap-2">
 
         <button
+            *ngIf="isLoggedIn()"
             class="btn btn-primary"
             [routerLink]="['/edit-trip', trip.code]">
             Edit Trip
         </button>
 
         <button
+            *ngIf="isLoggedIn()"
             class="btn btn-danger"
             (click)="deleteTrip()">
             Delete Trip
